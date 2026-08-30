@@ -336,7 +336,7 @@ section {
 
 /* Keywords Card (MPI Profile Style) */
 .profile-keywords-card {
-  background: var(--bg-secondary);
+  background-color: var(--bg-secondary);
   border: 1px solid var(--border-color);
   border-radius: 14px;
   padding: 1.2rem 1.4rem;
@@ -355,30 +355,24 @@ section {
   margin-bottom: 0.8rem;
 }
 
-.keywords-tags {
+.keywords-list {
+  list-style: disc;
+  padding-left: 1.25rem;
+  margin: 0;
   display: flex;
-  flex-wrap: wrap;
-  gap: 0.5rem;
+  flex-direction: column;
+  gap: 0.45rem;
 }
 
-.keyword-tag {
-  display: inline-flex;
-  align-items: center;
-  gap: 6px;
-  padding: 6px 12px;
-  background: var(--bg-tertiary);
-  border: 1px solid var(--glass-border);
-  border-radius: 8px;
-  font-size: 0.85rem;
+.keywords-list li {
+  font-size: 0.95rem;
   font-weight: 500;
   color: var(--text-primary);
-  transition: all 0.2s ease;
+  line-height: 1.45;
 }
 
-.keyword-tag:hover {
-  border-color: var(--accent-primary);
-  transform: translateY(-2px);
-  background: var(--glass-bg);
+.keywords-list li::marker {
+  color: var(--accent-primary);
 }
 
 /* Biography Text */
