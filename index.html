@@ -3,11 +3,13 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <meta name="description" content="Personal website of Meenakshi Sharma, Experimental Physicist & Postdoctoral Researcher at Max Planck Institute for Chemical Physics of Solids. Specialist in superconductivity, cryogenics, and quantum materials.">
-  <meta name="keywords" content="Meenakshi Sharma, Physicist, Superconductivity, Max Planck, Quantum Materials, Cryogenics, Nanofabrication, NbN films, BKT transition, Physics, Postdoc">
-  <title>Meenakshi Sharma | Experimental Physicist & Quantum Engineer</title>
+  <meta name="description" content="Personal academic website of Dr. Meenakshi Sharma, Postdoctoral Researcher at Max Planck Institute for Chemical Physics of Solids (MPI-CPFS), Dresden.">
+  <title>Dr. Meenakshi Sharma | Experimental Physicist · Max Planck Institute</title>
   
-  <!-- CSS -->
+  <!-- Favicon / Fonts / CSS -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700&family=Playfair+Display:ital,wght@0,600;0,700;1,400&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="assets/css/style.css">
 </head>
 <body>
@@ -15,7 +17,7 @@
   <!-- Header / Navigation -->
   <header>
     <div class="nav-container">
-      <a href="#home" class="logo">
+      <a href="index.html#home" class="logo">
         Meenakshi<span>Sharma</span>
       </a>
       
@@ -27,7 +29,7 @@
 
       <nav class="nav-links" id="nav-links">
         <a href="index.html" class="active">Home</a>
-        <a href="cv.html">CV</a>
+        <a href="assets/pdf/Meenakshi_Sharma_CV.pdf" target="_blank" rel="noopener noreferrer">CV</a>
         <a href="publications.html">Publications</a>
         <a href="contact.html">Contact</a>
       </nav>
@@ -55,114 +57,301 @@
     </div>
   </header>
 
-  <!-- Hero Section -->
-  <section class="hero-section" id="home">
-    <div class="container hero-container">
-      <div class="hero-content">
-        <h3>Experimental Physicist</h3>
-        <h1>Pioneering Next-Generation <span style="color: var(--accent-primary);">Quantum Materials</span></h1>
-        <p>I specialize in superconducting quantum materials, cryogenic systems, and microwave device engineering. Currently exploring high-kinetic-inductance NbN films for quantum technologies at the Max Planck Institute.</p>
-        <div class="hero-btns">
-          <a href="publications.html" class="btn btn-primary">
-            View Publications
-            <svg style="width: 18px; height: 18px;" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
-              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7"></path>
-            </svg>
-          </a>
+  <!-- Profile & Intro Section (Claire Donnelly / MPI Inspired Layout) -->
+  <section class="profile-hero-section" id="home">
+    <div class="container">
+      <div class="profile-layout">
+        
+        <!-- Main Info / Bio Column -->
+        <div class="profile-main">
+          <div class="profile-affiliation-badge">
+            <span class="pulse-dot"></span>
+            <span>Postdoctoral Research Scientist &nbsp;·&nbsp; Max Planck Institute for Chemical Physics of Solids</span>
+          </div>
+
+          <h1 class="profile-name">Dr. Meenakshi Sharma</h1>
+          <p class="profile-tagline">Experimental Physicist</p>
+
+          <!-- Keywords Section -->
+          <div class="profile-keywords-card">
+            <span class="keywords-label">Research Focus &amp; Keywords</span>
+            <div class="keywords-tags">
+              <span class="keyword-tag">⚡ Superconducting Quantum Circuits</span>
+              <span class="keyword-tag">🌀 Low-dimensional and Unconventional Superconductivity</span>
+              <span class="keyword-tag">🔬 Hybrid Quantum Devices</span>
+              <span class="keyword-tag">📡 Microwave Electrodynamics</span>
+            </div>
+          </div>
+
+          <!-- Biography Content -->
+          <div class="profile-bio">
+            <h3 class="bio-heading">Biography</h3>
+            <p>I am an experimental physicist specializing in superconducting microwave circuits, with expertise spanning EM simulation and device design, cleanroom nanofabrication, and cryogenic microwave characterization.</p>
+            <p>My research focuses on discovering and engineering novel quantum phenomena in low-dimensional superconducting systems, probing Berezinskii–Kosterlitz–Thouless (BKT) transitions, coherent phase slips, and topological fluctuations. My current work includes exploring high-kinetic-inductance NbN for high-impedance quantum circuits, developing hybrid superconducting devices, and studying unconventional electrodynamics.</p>
+            <p>Currently, as a Postdoctoral Researcher at the <strong>Max Planck Institute for Chemical Physics of Solids (MPI-CPfS)</strong> in Dresden, Germany, I work in the Quantum Information for Quantum Materials (QIQM) group with Dr. Uri Vool on microwave characterization of high-Q superconducting resonators and quantum circuits.</p>
+          </div>
+
+          <!-- Quick Action Buttons -->
+          <div class="profile-actions">
+            <a href="publications.html" class="btn btn-primary">
+              <span>View Publications</span>
+              <svg style="width: 18px; height: 18px;" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7"></path>
+              </svg>
+            </a>
+            <a href="assets/pdf/Meenakshi_Sharma_CV.pdf" target="_blank" rel="noopener noreferrer" class="btn btn-secondary">
+              <svg style="width: 18px; height: 18px;" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 10v6m0 0l-3-3m3 3l3-3m2 8H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z"></path>
+              </svg>
+              <span>Download CV (PDF)</span>
+            </a>
+            <a href="contact.html" class="btn btn-secondary">
+              <svg style="width: 18px; height: 18px;" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 8l7.89 5.26a2 2 0 002.22 0L21 8M5 19h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z"></path>
+              </svg>
+              <span>Get in Touch</span>
+            </a>
+          </div>
         </div>
-      </div>
-      <div class="hero-image-box">
-        <div class="hero-img-wrapper">
-          <img src="assets/sharma_meenakshi.webp" alt="Meenakshi Sharma profile picture">
+
+        <!-- Sidebar / Photo Column -->
+        <div class="profile-sidebar">
+          <div class="profile-card">
+            <div class="profile-photo-container">
+              <img src="assets/img/bio_pic.jpg" alt="Dr. Meenakshi Sharma - Experimental Physicist at Max Planck Institute" class="profile-photo">
+              <div class="profile-photo-overlay">
+                <span class="photo-lab-tag">🔬 Quantum Lab · MPI-CPfS</span>
+              </div>
+            </div>
+            <div class="profile-card-footer">
+              <div class="card-meta-item">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"></path><polyline points="22,6 12,13 2,6"></polyline></svg>
+                <a href="mailto:meenakshi.sharma@cpfs.mpg.de">meenakshi.sharma@cpfs.mpg.de</a>
+              </div>
+              
+              <div class="profile-social-pills">
+                <span class="social-pill" style="cursor: default;" title="Google Scholar">
+                  <svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 24a7 7 0 1 1 0-14 7 7 0 0 1 0 14zm0-24L0 9.5l4.838 3.94A8 8 0 0 1 12 11.5a8 8 0 0 1 7.162 1.94L24 9.5 12 0z"/></svg>
+                  <span>Scholar</span>
+                </span>
+                <span class="social-pill" style="cursor: default;" title="ORCID">
+                  <svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 0C5.372 0 0 5.372 0 12s5.372 12 12 12 12-5.372 12-12S18.628 0 12 0zM7.369 4.378c.525 0 .947.431.947.947s-.422.947-.947.947a.95.95 0 0 1-.947-.947c0-.525.422-.947.947-.947zm-.722 3.038h1.444v10.041H6.647V7.416zm3.562 0h3.9c3.712 0 5.344 2.653 5.344 5.025 0 2.578-2.016 5.025-5.325 5.025h-3.919V7.416zm1.444 1.303v7.444h2.297c3.272 0 4.022-2.484 4.022-3.722 0-2.016-1.284-3.722-3.859-3.722h-2.46z"/></svg>
+                  <span>ORCID</span>
+                </span>
+              </div>
+            </div>
+          </div>
         </div>
+
       </div>
     </div>
   </section>
 
-  <!-- About Me Section -->
-  <section class="about-section" id="about">
-    <div class="container">
-      <div class="about-details" style="max-width: 800px; margin: 0 auto;">
-        <h2>About Me</h2>
-        <p>I am an experimental physicist with deep experience in translating fundamental quantum physics into emerging applications in sensing and quantum information science.</p>
-        <p>My research focuses on uncovering novel quantum phenomena in low-dimensional superconductors, probing Berezinskii-Kosterlitz-Thouless (BKT) transitions, phase slips, and topological fluctuations. I utilize a comprehensive suite of methodologies: from design and device modeling to advanced nanofabrication and precision cryogenic transport measurements.</p>
-        <p>Currently, as a Postdoctoral Researcher at the <strong>Max Planck Institute for Chemical Physics of Solids (MPI-CPFS)</strong>, I collaborate with Dr. Uri Vool's group to characterize superconducting resonators and optimize disordered NbN films for next-generation quantum circuits.</p>
-      </div>
-  <!-- Experience Section -->
+  <!-- Research Experience Section (Compact Timeline style) -->
   <section class="timeline-section" id="timeline">
     <div class="container">
-      <div style="text-align: center; margin-bottom: 3.5rem;">
-        <h2>Academic & Professional Experience</h2>
-        <p style="color: var(--text-secondary); max-width: 600px; margin: 0 auto; font-size: 1.1rem;">An interactive view of my research positions and academic journey across Europe and India.</p>
+      <div class="timeline-header">
+        <h2>Research Experience</h2>
+        <p>An interactive timeline of my research appointments across Europe and India.</p>
       </div>
 
-      <div class="we-section">
-        <!-- Current Role Hero -->
-        <div class="we-current">
-          <div class="we-current-logo">
-            <img src="assets/img/mpi.png" alt="Max Planck Institute CPFS logo">
-          </div>
-          <div class="we-current-body">
-            <div class="we-current-badge">● Current</div>
-            <p class="we-current-title">Characterizing Superconducting Resonators @ Max Planck Institute</p>
-            <p class="we-current-role">Postdoctoral Researcher &nbsp;·&nbsp; Apr 2024 – Present</p>
-            <p class="we-current-desc">Working in the Quantum Information for Quantum Materials group with Dr. Uri Vool. Conducting microwave characterization of superconducting resonators, assessing dissipation mechanisms, and optimizing high-kinetic-inductance NbN films for next-generation quantum technologies.</p>
-          </div>
+      <div class="we-timeline-wrap">
+        <div class="we-hint-bar">
+          <span class="we-hint">✨ Click each role for details</span>
         </div>
 
-        <!-- Past Experience Label -->
-        <div class="we-past-label">Past Experience</div>
+        <div class="we-timeline">
 
-        <!-- Logo Grid -->
-        <div class="we-logo-grid" id="we-logo-grid">
+          <!-- MPI-CPfS (Current) -->
+          <div class="we-item">
+            <div class="we-card" onclick="weToggleItem(this)" role="button" tabindex="0" aria-expanded="false">
+              <div class="we-card-top">
+                <div class="we-role-group">
+                  <span class="we-company">Max Planck Institute for Chemical Physics of Solids (MPI-CPfS)</span>
+                  <span class="we-role">Postdoctoral Research Scientist</span>
+                  <span class="we-current-badge">● Current</span>
+                </div>
+                <div class="we-meta-right">
+                  <span class="we-loc">📍 Dresden, Germany</span>
+                  <span class="we-date">Apr 2024 – Present</span>
+                  <span class="we-chevron">▼</span>
+                </div>
+              </div>
+              <div class="we-details">
+                <p><strong>Quantum Information for Quantum Materials (QIQM) Group</strong> &nbsp;·&nbsp; Host: Dr. Uri Vool</p>
+                <ul>
+                  <li><strong>NbN Microwave Resonators:</strong> Design, optimization, and nanofabrication of superconducting NbN microwave resonators approaching the quasi-1D limit.</li>
+                  <li><strong>Hybrid Superconducting Devices:</strong> Development of high-kinetic-inductance NbN resonators as a hybrid platform with PtBi₂ to probe superconducting gap dynamics via microwave spectroscopy.</li>
+                  <li><strong>Infinite-Layer Nickelates:</strong> Investigation of superconductivity using ultra-low temperature transport and microwave characterization, with emphasis on superfluid stiffness and phase coherence.</li>
+                </ul>
+              </div>
+            </div>
+            <div class="we-node">
+              <img src="assets/img/mpi.png" alt="Max Planck Institute logo">
+            </div>
+          </div>
+
+          <!-- IFW Dresden (Current) -->
+          <div class="we-item">
+            <div class="we-card" onclick="weToggleItem(this)" role="button" tabindex="0" aria-expanded="false">
+              <div class="we-card-top">
+                <div class="we-role-group">
+                  <span class="we-company">Leibniz Institute for Solid State and Materials Research (IFW Dresden)</span>
+                  <span class="we-role">Guest Postdoctoral Researcher</span>
+                  <span class="we-current-badge">● Current</span>
+                </div>
+                <div class="we-meta-right">
+                  <span class="we-loc">📍 Dresden, Germany</span>
+                  <span class="we-date">2024 – Present</span>
+                  <span class="we-chevron">▼</span>
+                </div>
+              </div>
+              <div class="we-details">
+                <p><strong>Superconducting Devices &amp; Materials</strong> &nbsp;·&nbsp; Host: Prof. Bernd Büchner</p>
+                <ul>
+                  <li>Fabrication of NbN/PtBi₂ hybrid superconducting devices to investigate unconventional low-temperature electrodynamics and interface transport phenomena.</li>
+                </ul>
+              </div>
+            </div>
+            <div class="we-node">
+              <img src="assets/img/ifw.svg" alt="IFW Dresden logo">
+            </div>
+          </div>
+
+          <!-- Moon Mission LGWA (Current) -->
+          <div class="we-item">
+            <div class="we-card" onclick="weToggleItem(this)" role="button" tabindex="0" aria-expanded="false">
+              <div class="we-card-top">
+                <div class="we-role-group">
+                  <span class="we-company">Lunar Gravitational-Wave Antenna (LGWA) Project</span>
+                  <span class="we-role">Member &amp; Sensor Developer</span>
+                  <span class="we-current-badge">● Current</span>
+                </div>
+                <div class="we-meta-right">
+                  <span class="we-loc">📍 International Moon Mission</span>
+                  <span class="we-date">2023 – Present</span>
+                  <span class="we-chevron">▼</span>
+                </div>
+              </div>
+              <div class="we-details">
+                <p><strong>International Lunar Mission Consortium</strong> &nbsp;·&nbsp; Leads: Prof. Jan Harms (GSSI) &amp; Prof. Joris van Heijningen (VU Amsterdam)</p>
+                <ul>
+                  <li>Develop and optimize superconducting NbN coils for ultra-low-noise cryogenic sensing and actuation in the LGWA lunar surface payload.</li>
+                </ul>
+              </div>
+            </div>
+            <div class="we-node we-node-moon">
+              <img src="assets/img/lgwa.png" alt="Lunar Gravitational-Wave Antenna Moon Mission" class="we-moon-img">
+            </div>
+          </div>
+
           <!-- INRiM -->
-          <button class="we-logo-btn" id="we-btn-0" aria-label="INRiM Torino" onclick="weShowDetail(0, this)">
-            <div class="we-logo-circle">
+          <div class="we-item">
+            <div class="we-card" onclick="weToggleItem(this)" role="button" tabindex="0" aria-expanded="false">
+              <div class="we-card-top">
+                <div class="we-role-group">
+                  <span class="we-company">National Institute of Metrological Research (INRiM)</span>
+                  <span class="we-role">Visiting Junior Scientist</span>
+                </div>
+                <div class="we-meta-right">
+                  <span class="we-loc">📍 Turin, Italy</span>
+                  <span class="we-date">Apr 2023 – Jun 2023</span>
+                  <span class="we-chevron">▼</span>
+                </div>
+              </div>
+              <div class="we-details">
+                <p><strong>Quantum Metrology Division</strong> &nbsp;·&nbsp; Dr. Matteo Fretto &amp; Dr. Natascia De Leo</p>
+                <ul>
+                  <li>Developed and calibrated a workflow to probe superconducting order parameters and energy gaps in NbN nanofilms via Andreev Reflection Spectroscopy.</li>
+                  <li>Established precision point-contact spectroscopy fabrication protocols for low-dimensional superconductors.</li>
+                </ul>
+              </div>
+            </div>
+            <div class="we-node">
               <img src="assets/img/inrim.svg" alt="INRiM logo">
             </div>
-            <span class="we-logo-name">INRiM Torino</span>
-            <span class="we-logo-year">2023</span>
-          </button>
+          </div>
 
-          <!-- IISER -->
-          <button class="we-logo-btn" id="we-btn-1" aria-label="IISER Tirupati" onclick="weShowDetail(1, this)">
-            <div class="we-logo-circle">
-              <img src="assets/img/iiser.svg" alt="IISER Tirupati logo">
+          <!-- IISER Tirupati -->
+          <div class="we-item">
+            <div class="we-card" onclick="weToggleItem(this)" role="button" tabindex="0" aria-expanded="false">
+              <div class="we-card-top">
+                <div class="we-role-group">
+                  <span class="we-company">Indian Institute of Science Education and Research (IISER)</span>
+                  <span class="we-role">Research Associate</span>
+                </div>
+                <div class="we-meta-right">
+                  <span class="we-loc">📍 Tirupati, India</span>
+                  <span class="we-date">Aug 2017 – Aug 2019</span>
+                  <span class="we-chevron">▼</span>
+                </div>
+              </div>
+              <div class="we-details">
+                <p><strong>Microfluidics Lab</strong> &nbsp;·&nbsp; Host: Dr. Dileep Mampallil</p>
+                <ul>
+                  <li>Built integrated Surface-Acoustic-Wave (SAW) microfluidic platforms featuring elastomer microchannels.</li>
+                  <li>Enabled high-resolution in vitro live-cell imaging of dynamic root–bacteria interfaces.</li>
+                </ul>
+              </div>
             </div>
-            <span class="we-logo-name">IISER Tirupati</span>
-            <span class="we-logo-year">2017 – 2019</span>
-          </button>
-
-          <!-- ISRO -->
-          <button class="we-logo-btn" id="we-btn-2" aria-label="ISRO Ahmedabad" onclick="weShowDetail(2, this)">
-            <div class="we-logo-circle">
-              <img src="assets/img/isro.svg" alt="ISRO logo">
-            </div>
-            <span class="we-logo-name">ISRO</span>
-            <span class="we-logo-year">2016 – 2017</span>
-          </button>
-
-          <!-- NPL -->
-          <button class="we-logo-btn" id="we-btn-3" aria-label="NPL New Delhi" onclick="weShowDetail(3, this)">
-            <div class="we-logo-circle">
-              <img src="assets/img/npl.svg" alt="NPL India logo">
-            </div>
-            <span class="we-logo-name">NPL New Delhi</span>
-            <span class="we-logo-year">2015</span>
-          </button>
-        </div>
-
-        <!-- Detail Panel -->
-        <div class="we-detail-panel" id="we-detail-panel">
-          <button class="we-detail-close" onclick="weCloseDetail()" aria-label="Close">✕</button>
-          <div class="we-detail-header">
-            <div class="we-detail-logo"><img id="we-d-logo" src="" alt=""></div>
-            <div>
-              <p class="we-detail-company" id="we-d-company"></p>
-              <p class="we-detail-meta" id="we-d-meta"></p>
+            <div class="we-node">
+              <img src="assets/img/iiser.png" alt="IISER Tirupati logo">
             </div>
           </div>
-          <p class="we-detail-desc" id="we-d-desc"></p>
+
+          <!-- ISRO -->
+          <div class="we-item">
+            <div class="we-card" onclick="weToggleItem(this)" role="button" tabindex="0" aria-expanded="false">
+              <div class="we-card-top">
+                <div class="we-role-group">
+                  <span class="we-company">Indian Space Research Organisation (ISRO), Space Applications Centre</span>
+                  <span class="we-role">Research Intern</span>
+                </div>
+                <div class="we-meta-right">
+                  <span class="we-loc">📍 Ahmedabad, India</span>
+                  <span class="we-date">Jan 2016 – Jan 2017</span>
+                  <span class="we-chevron">▼</span>
+                </div>
+              </div>
+              <div class="we-details">
+                <p><strong>Micro Electronics Development Group</strong> &nbsp;·&nbsp; Dr. K. C. Pargein &amp; Dr. Prashant Varma</p>
+                <ul>
+                  <li>Optimized and fabricated sub-wavelength ~70nm wire-grid polarizers for space-borne satellite payloads.</li>
+                  <li>Simulated electromagnetic response and validated high extinction ratios under aerospace payload specifications.</li>
+                </ul>
+              </div>
+            </div>
+            <div class="we-node">
+              <img src="assets/img/isro.svg" alt="ISRO SAC logo">
+            </div>
+          </div>
+
+          <!-- CSIR-NPL -->
+          <div class="we-item">
+            <div class="we-card" onclick="weToggleItem(this)" role="button" tabindex="0" aria-expanded="false">
+              <div class="we-card-top">
+                <div class="we-role-group">
+                  <span class="we-company">CSIR - National Physical Laboratory (NPL)</span>
+                  <span class="we-role">Research Intern</span>
+                </div>
+                <div class="we-meta-right">
+                  <span class="we-loc">📍 New Delhi, India</span>
+                  <span class="we-date">Apr 2015 – Jun 2015</span>
+                  <span class="we-chevron">▼</span>
+                </div>
+              </div>
+              <div class="we-details">
+                <p><strong>Advanced Materials Division</strong> &nbsp;·&nbsp; Host: Dr. S. P. Singh</p>
+                <ul>
+                  <li>Optimized chemical synthesis recipes and growth parameters of iron disulfide (FeS₂) nanoparticles for photovoltaic applications.</li>
+                </ul>
+              </div>
+            </div>
+            <div class="we-node">
+              <img src="assets/img/npl.png" alt="CSIR-NPL logo">
+            </div>
+          </div>
+
         </div>
       </div>
     </div>

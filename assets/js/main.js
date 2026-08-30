@@ -153,86 +153,24 @@ document.addEventListener('DOMContentLoaded', () => {
     });
   }
 
-  // --- Work Experience (sidvash.com style) ---
-  const weDetails = [
-    {
-      logo: 'assets/img/inrim.svg',
-      company: 'National Institute of Metrological Research (INRiM), Torino, Italy',
-      meta: 'Junior Scientist · Apr 2023 – Jun 2023',
-      desc: 'Collaborated with Dr. Matteo Fretto and Dr. Natascia De Leo. Probed the superconducting energy gap in NbN nanofilms via Andreev Reflection Spectroscopy, developing a novel fabrication methodology for point-contact spectroscopy devices.'
-    },
-    {
-      logo: 'assets/img/iiser.svg',
-      company: 'Indian Institute of Science Education and Research (IISER), Tirupati, India',
-      meta: 'Research Associate · Aug 2017 – Aug 2019',
-      desc: 'Collaborated with Dr. Dileep Mampallil. Developed a Surface Acoustic Wave (SAW) microfluidic platform with integrated polydimethylsiloxane (PDMS) microchannels, designed for in vitro live-cell imaging of root-bacteria interactions.'
-    },
-    {
-      logo: 'assets/img/isro.svg',
-      company: 'Indian Space Research Organization (ISRO), Ahmedabad, India',
-      meta: 'Research Intern · Jan 2016 – Jan 2017',
-      desc: 'Collaborated with Dr. Kamlesh C. Pargein. Conducted M.Sc. thesis research on optimizing and fabricating SAW wire grid polarizers with 70 nm feature sizes for enhanced performance in space-borne satellite payloads.'
-    },
-    {
-      logo: 'assets/img/npl.svg',
-      company: 'National Physical Laboratory (NPL), New Delhi, India',
-      meta: 'Research Intern · Apr 2015 – Jun 2015',
-      desc: 'Worked with Dr. S.P. Singh on chemical synthesis and process optimization of iron disulfide nanoparticles to increase the photon conversion efficiency of photovoltaic solar cells.'
-    }
-  ];
-
-  let activeBtn = null;
-
-  window.weShowDetail = function(idx, btn) {
-    const d = weDetails[idx];
-    const panel = document.getElementById('we-detail-panel');
-
-    // Toggle off if same button clicked again
-    if (activeBtn === btn && panel.classList.contains('we-panel-visible')) {
-      window.weCloseDetail();
-      return;
-    }
-
-    // Reset all active states
-    document.querySelectorAll('.we-logo-btn').forEach(b => b.classList.remove('we-active'));
-    btn.classList.add('we-active');
-    activeBtn = btn;
-
-    document.getElementById('we-d-logo').src = d.logo;
-    document.getElementById('we-d-logo').alt = d.company;
-    document.getElementById('we-d-company').textContent = d.company;
-    document.getElementById('we-d-meta').textContent = d.meta;
-    document.getElementById('we-d-desc').innerHTML = d.desc;
-
-    // Re-trigger animation
-    panel.classList.remove('we-panel-visible');
-    void panel.offsetWidth; // Reflow
-    panel.classList.add('we-panel-visible');
-
-    // Scroll into view on mobile
-    if (window.innerWidth < 700) {
-      setTimeout(() => {
-        panel.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
-      }, 80);
+  // --- Work Experience (sidvash.com style accordion) ---
+  window.weToggleItem = function(card) {
+    const isExpanded = card.classList.toggle('is-expanded');
+    card.setAttribute('aria-expanded', isExpanded ? 'true' : 'false');
+    const parentItem = card.closest('.we-item');
+    if (parentItem) {
+      parentItem.classList.toggle('expanded', isExpanded);
     }
   };
 
-  window.weCloseDetail = function() {
-    const panel = document.getElementById('we-detail-panel');
-    if (panel) {
-      panel.classList.remove('we-panel-visible');
-    }
-    document.querySelectorAll('.we-logo-btn').forEach(b => b.classList.remove('we-active'));
-    activeBtn = null;
-  };
-
-  // Close detail panel when clicking outside
-  document.addEventListener('click', (e) => {
-    const grid = document.getElementById('we-logo-grid');
-    const panel = document.getElementById('we-detail-panel');
-    if (grid && panel && !grid.contains(e.target) && !panel.contains(e.target)) {
-      window.weCloseDetail();
-    }
+  // Keyboard accessibility for experience cards
+  document.querySelectorAll('.we-card').forEach(card => {
+    card.addEventListener('keydown', (e) => {
+      if (e.key === 'Enter' || e.key === ' ') {
+        e.preventDefault();
+        window.weToggleItem(card);
+      }
+    });
   });
 
   // --- Copy Citation / BibTeX functionality ---

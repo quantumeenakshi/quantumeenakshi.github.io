@@ -11,16 +11,21 @@
   <style>
     /* Contact page specific hero styles */
     .contact-hero {
-      text-align: center;
-      padding: 10rem 0 4rem 0;
-      background: radial-gradient(circle at center, var(--bg-secondary) 0%, var(--bg-primary) 100%);
+      text-align: left;
+      padding: 7.5rem 0 2.5rem 0;
       border-bottom: 1px solid var(--border-color);
     }
     .contact-hero h1 {
-      margin-bottom: 1rem;
+      margin-bottom: 0.5rem;
+    }
+    .contact-hero p {
+      color: var(--text-secondary);
+      font-size: 1.15rem;
+      max-width: 700px;
+      margin: 0;
     }
     .contact-container-block {
-      padding: 4rem 0 6rem 0;
+      padding: 3.5rem 0 6rem 0;
     }
   </style>
 </head>
@@ -41,7 +46,7 @@
 
       <nav class="nav-links" id="nav-links">
         <a href="index.html">Home</a>
-        <a href="cv.html">CV</a>
+        <a href="assets/pdf/Meenakshi_Sharma_CV.pdf" target="_blank" rel="noopener noreferrer">CV</a>
         <a href="publications.html">Publications</a>
         <a href="contact.html" class="active">Contact</a>
       </nav>
@@ -73,7 +78,7 @@
   <section class="contact-hero">
     <div class="container">
       <h1>Get In Touch</h1>
-      <p>Reach out to discuss research collaborations, industry roles, or scientific inquiries.</p>
+      <p>Reach out to discuss research collaborations, scientific inquiries, or professional opportunities.</p>
     </div>
   </section>
 
@@ -83,7 +88,9 @@
       <div class="contact-grid">
         <div>
           <h2>Contact Info</h2>
-          <p style="color: var(--text-secondary); margin-bottom: 2.5rem; font-size: 1.1rem;">Whether you are hiring for industry R&D roles, seeking research collaborations, or simply want to discuss quantum materials and superconducting technologies, feel free to reach out via email or the form.</p>
+          <p style="color: var(--text-secondary); margin-bottom: 2rem; font-size: 1.05rem;">
+            Whether you are seeking scientific collaborations, research discussions, or seminar invitations, feel free to reach out via email or connect through academic networks.
+          </p>
           
           <div class="contact-info-block">
             <!-- Email -->
@@ -95,18 +102,37 @@
               </div>
               <div>
                 <h3>Email</h3>
-                <p><a href="mailto:Meenakshi.sharma@cpfs.mpg.de">Meenakshi.sharma@cpfs.mpg.de</a></p>
+                <p><a href="mailto:meenakshi.sharma@cpfs.mpg.de">meenakshi.sharma@cpfs.mpg.de</a></p>
+              </div>
+            </div>
+            
+            <!-- Affiliation -->
+            <div class="contact-item" style="margin-top: 1.2rem;">
+              <div class="contact-icon">
+                <svg style="width: 22px; height: 22px;" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+                  <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 21V5a2 2 0 00-2-2H7a2 2 0 00-2 2v16m14 0h2m-2 0h-5m-9 0H3m2 0h5M9 7h1m-1 4h1m4-4h1m-1 4h1m-5 10v-5a1 1 0 011-1h2a1 1 0 011 1v5m-4 0h4"></path>
+                </svg>
+              </div>
+              <div>
+                <h3>Affiliation</h3>
+                <p>Max Planck Institute for Chemical Physics of Solids (MPI-CPfS)</p>
               </div>
             </div>
           </div>
 
-          <!-- Social Links -->
-          <div class="contact-links" style="margin-top: 2.5rem;">
-            <a href="https://www.cpfs.mpg.de/person/132836/3417578" target="_blank" class="social-link" title="MPI Profile" aria-label="Max Planck Profile">
-              <svg style="width: 20px; height: 20px;" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
-                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 12a9 9 0 01-9 9m9-9a9 9 0 00-9-9m9 9H3m9 9a9 9 0 01-9-9m9 9c1.657 0 3-4.03 3-9s-1.343-9-3-9m0 18c-1.657 0-3-4.03-3-9s1.343-9 3-9m-9 9h18"></path>
-              </svg>
-            </a>
+          <!-- Academic Profiles -->
+          <div style="margin-top: 2rem;">
+            <h3 style="font-size: 1.1rem; margin-bottom: 0.8rem;">Academic Profiles</h3>
+            <div class="profile-social-pills" style="margin-top: 0;">
+              <span class="social-pill" style="cursor: default;" title="Google Scholar">
+                <svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 24a7 7 0 1 1 0-14 7 7 0 0 1 0 14zm0-24L0 9.5l4.838 3.94A8 8 0 0 1 12 11.5a8 8 0 0 1 7.162 1.94L24 9.5 12 0z"/></svg>
+                <span>Scholar</span>
+              </span>
+              <span class="social-pill" style="cursor: default;" title="ORCID">
+                <svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 0C5.372 0 0 5.372 0 12s5.372 12 12 12 12-5.372 12-12S18.628 0 12 0zM7.369 4.378c.525 0 .947.431.947.947s-.422.947-.947.947a.95.95 0 0 1-.947-.947c0-.525.422-.947.947-.947zm-.722 3.038h1.444v10.041H6.647V7.416zm3.562 0h3.9c3.712 0 5.344 2.653 5.344 5.025 0 2.578-2.016 5.025-5.325 5.025h-3.919V7.416zm1.444 1.303v7.444h2.297c3.272 0 4.022-2.484 4.022-3.722 0-2.016-1.284-3.722-3.859-3.722h-2.46z"/></svg>
+                <span>ORCID</span>
+              </span>
+            </div>
           </div>
         </div>
 
