@@ -10,17 +10,13 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700&family=Playfair+Display:ital,wght@0,600;0,700;1,400&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="assets/css/style.css?v=2.2">
+  <link rel="stylesheet" href="assets/css/style.css?v=2.4">
 </head>
 <body>
 
   <!-- Header / Navigation -->
   <header>
     <div class="nav-container">
-      <a href="index.html#home" class="logo">
-        Meenakshi<span>Sharma</span>
-      </a>
-      
       <button class="mobile-menu-toggle" id="mobile-toggle" aria-label="Toggle Menu">
         <svg fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
           <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16m-7 6h7"></path>
@@ -28,7 +24,7 @@
       </button>
 
       <nav class="nav-links" id="nav-links">
-        <a href="index.html" class="active">Home</a>
+        <a href="index.html" class="active">About</a>
         <a href="assets/pdf/Meenakshi_Sharma_CV.pdf" target="_blank" rel="noopener noreferrer">CV</a>
         <a href="publications.html">Publications</a>
         <a href="contact.html">Contact</a>
@@ -64,17 +60,15 @@
         
         <!-- Main Info / Bio Column -->
         <div class="profile-main">
-          <div class="profile-affiliation-badge">
-            <span class="pulse-dot"></span>
-            <span>Postdoctoral Research Scientist &nbsp;·&nbsp; Max Planck Institute for Chemical Physics of Solids</span>
-          </div>
-
           <h1 class="profile-name">Dr. Meenakshi Sharma</h1>
-          <p class="profile-tagline">Experimental Physicist</p>
+          <div class="profile-role-block">
+            <p class="profile-tagline">Experimental Physicist <span class="role-sep">·</span> Postdoctoral Research Scientist</p>
+            <p class="profile-institution">Max Planck Institute for Chemical Physics of Solids (MPI-CPfS)</p>
+          </div>
 
           <!-- Keywords Section -->
           <div class="profile-keywords-card">
-            <span class="keywords-label">Research Focus &amp; Keywords</span>
+            <span class="keywords-label">Keywords:</span>
             <ul class="keywords-list">
               <li>Superconducting Quantum Circuits</li>
               <li>Low-dimensional and Unconventional Superconductivity</li>
@@ -119,9 +113,6 @@
           <div class="profile-card">
             <div class="profile-photo-container">
               <img src="assets/img/bio_pic.jpg?v=2" alt="Dr. Meenakshi Sharma - Experimental Physicist at Max Planck Institute" class="profile-photo">
-              <div class="profile-photo-overlay">
-                <span class="photo-lab-tag">🔬 Quantum Lab · MPI-CPfS</span>
-              </div>
             </div>
             <div class="profile-card-footer">
               <div class="card-meta-item">

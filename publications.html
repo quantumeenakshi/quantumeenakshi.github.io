@@ -7,7 +7,7 @@
   <title>Publications | Meenakshi Sharma</title>
   
   <!-- CSS -->
-  <link rel="stylesheet" href="assets/css/style.css?v=2.2">
+  <link rel="stylesheet" href="assets/css/style.css?v=2.4">
   <style>
     .pub-card {
       transition: border-color 0.2s ease, transform 0.2s ease, box-shadow 0.2s ease;
@@ -35,6 +35,152 @@
       font-family: monospace;
       font-size: 0.88rem;
     }
+    .pub-card[data-category="in-prep"] .pub-badge {
+      background-color: rgba(180, 120, 40, 0.12);
+      color: #9a6700;
+      border-color: rgba(180, 120, 40, 0.28);
+    }
+    [data-theme="dark"] .pub-card[data-category="in-prep"] .pub-badge {
+      background-color: rgba(245, 190, 80, 0.12);
+      color: #f0c05a;
+      border-color: rgba(245, 190, 80, 0.28);
+    }
+    .pub-card.has-thumb {
+      flex-direction: row;
+      align-items: center;
+      gap: 2rem;
+    }
+    .pub-content {
+      flex: 1;
+      min-width: 0;
+      display: flex;
+      flex-direction: column;
+      gap: 0.85rem;
+    }
+    .pub-thumb-wrap {
+      position: relative;
+      width: 280px;
+      flex-shrink: 0;
+      aspect-ratio: 4 / 3;
+      background: #ffffff;
+      border: 1px solid var(--border-color);
+      border-radius: 12px;
+      padding: 8px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      overflow: hidden;
+      cursor: zoom-in;
+      transition: border-color 0.25s ease, box-shadow 0.25s ease, transform 0.25s ease;
+    }
+    .pub-thumb-wrap.dark-bg {
+      background: #0b0e12;
+      padding: 0;
+    }
+    .pub-thumb-wrap:hover {
+      border-color: var(--accent-primary);
+      box-shadow: 0 6px 20px var(--glow-color);
+      transform: scale(1.02);
+    }
+    .pub-thumb-img {
+      width: 100%;
+      height: 100%;
+      object-fit: contain;
+      display: block;
+      border-radius: 6px;
+    }
+    .pub-thumb-wrap.dark-bg .pub-thumb-img {
+      object-fit: cover;
+      border-radius: 11px;
+    }
+    .pub-thumb-zoom {
+      position: absolute;
+      bottom: 8px;
+      right: 8px;
+      background: rgba(11, 12, 16, 0.72);
+      color: #ffffff;
+      font-size: 0.72rem;
+      font-weight: 500;
+      padding: 3px 8px;
+      border-radius: 999px;
+      opacity: 0;
+      transition: opacity 0.2s ease;
+      pointer-events: none;
+      backdrop-filter: blur(4px);
+    }
+    .pub-thumb-wrap:hover .pub-thumb-zoom {
+      opacity: 1;
+    }
+    /* Lightbox Modal */
+    .pub-lightbox {
+      position: fixed;
+      inset: 0;
+      z-index: 2000;
+      background: rgba(8, 10, 14, 0.86);
+      backdrop-filter: blur(6px);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 2rem;
+    }
+    .pub-lightbox.open {
+      display: flex;
+    }
+    .pub-lightbox-inner {
+      position: relative;
+      max-width: 920px;
+      width: 100%;
+      background: #ffffff;
+      border-radius: 16px;
+      padding: 1.25rem;
+      box-shadow: 0 20px 60px rgba(0, 0, 0, 0.45);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 0.9rem;
+    }
+    .pub-lightbox-img {
+      max-width: 100%;
+      max-height: 75vh;
+      object-fit: contain;
+      border-radius: 8px;
+    }
+    .pub-lightbox-caption {
+      font-size: 0.92rem;
+      color: #334155;
+      text-align: center;
+      margin: 0;
+      line-height: 1.45;
+    }
+    .pub-lightbox-close {
+      position: absolute;
+      top: -14px;
+      right: -14px;
+      width: 36px;
+      height: 36px;
+      border-radius: 50%;
+      border: none;
+      background: var(--accent-primary);
+      color: #ffffff;
+      font-size: 1.3rem;
+      line-height: 1;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.25);
+    }
+    @media (max-width: 768px) {
+      .pub-card.has-thumb {
+        flex-direction: column-reverse;
+        align-items: stretch;
+        gap: 1.25rem;
+      }
+      .pub-thumb-wrap {
+        width: 100%;
+        aspect-ratio: 16 / 10;
+      }
+    }
   </style>
 </head>
 <body>
@@ -42,10 +188,6 @@
   <!-- Header / Navigation -->
   <header>
     <div class="nav-container">
-      <a href="index.html#home" class="logo">
-        Meenakshi<span>Sharma</span>
-      </a>
-      
       <button class="mobile-menu-toggle" id="mobile-toggle" aria-label="Toggle Menu">
         <svg fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
           <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16m-7 6h7"></path>
@@ -53,7 +195,7 @@
       </button>
 
       <nav class="nav-links" id="nav-links">
-        <a href="index.html">Home</a>
+        <a href="index.html">About</a>
         <a href="assets/pdf/Meenakshi_Sharma_CV.pdf" target="_blank" rel="noopener noreferrer">CV</a>
         <a href="publications.html" class="active">Publications</a>
         <a href="contact.html">Contact</a>
@@ -107,9 +249,10 @@
       </div>
       
       <div class="filter-tabs">
-        <button class="filter-tab active" data-filter="all">All (9)</button>
-        <button class="filter-tab" data-filter="published">Published Articles (7)</button>
-        <button class="filter-tab" data-filter="preprint">Submitted &amp; In Prep (2)</button>
+        <button class="filter-tab active" data-filter="default">All Published &amp; Submitted (8)</button>
+        <button class="filter-tab" data-filter="published">Published (7)</button>
+        <button class="filter-tab" data-filter="submitted">Submitted (1)</button>
+        <button class="filter-tab" data-filter="in-prep">In Preparation (1)</button>
       </div>
     </div>
   </div>
@@ -119,29 +262,35 @@
     <div class="pub-list" id="pub-list">
       
       <!-- Pub 1: Power-Law Suppression of Superfluid Stiffness -->
-      <div class="pub-card" data-category="preprint">
-        <span class="pub-badge">Submitted / Preprint</span>
-        <h3 class="pub-title">Power-Law Suppression of Superfluid Stiffness in High-Kinetic-Inductance NbN Films</h3>
-        <p class="pub-authors"><strong>M. Sharma</strong>, H. Borah, S. Singh, B. H. Goodge, E. Lesne, S. Nestler, S. P. Singh, H. Jin, Y. Lee, B. Büchner, U. Vool</p>
-        <div class="pub-meta-row">
-          <span class="pub-journal-badge">Submitted to Physical Review Letters (2026)</span>
-          <span>arXiv: 2607.20096</span>
-          <span class="pub-doi-text">doi: 10.48550/arXiv.2607.20096</span>
+      <div class="pub-card has-thumb" data-category="submitted">
+        <div class="pub-content">
+          <span class="pub-badge">Submitted / Preprint</span>
+          <h3 class="pub-title">Power-Law Suppression of Superfluid Stiffness in High-Kinetic-Inductance NbN Films</h3>
+          <p class="pub-authors"><strong>M. Sharma</strong>, H. Borah, S. Singh, B. H. Goodge, E. Lesne, S. Nestler, S. P. Singh, H. Jin, Y. Lee, B. Büchner, U. Vool</p>
+          <div class="pub-meta-row">
+            <span class="pub-journal-badge">Submitted to Physical Review Letters (2026)</span>
+            <span>arXiv: 2607.20096</span>
+            <span class="pub-doi-text">doi: 10.48550/arXiv.2607.20096</span>
+          </div>
+          <div class="pub-links">
+            <a href="https://doi.org/10.48550/arXiv.2607.20096" target="_blank" rel="noopener noreferrer" class="pub-link">
+              <svg style="width: 14px; height: 14px;" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 6H6a2 2 0 00-2 2v10a2 2 0 002 2h10a2 2 0 002-2v-4M14 4h6m0 0v6m0-6L10 14"></path></svg>
+              arXiv Abstract
+            </a>
+            <button class="pub-link" onclick="copyCitation('@article{sharma2026powerlaw,\n  title={Power-Law Suppression of Superfluid Stiffness in High-Kinetic-Inductance NbN Films},\n  author={Sharma, M. and Borah, H. and Singh, S. and Goodge, B. H. and Lesne, E. and Nestler, S. and Singh, S. P. and Jin, H. and Lee, Y. and B{\\\"u}chner, B. and Vool, U.},\n  journal={arXiv preprint arXiv:2607.20096},\n  year={2026},\n  doi={10.48550/arXiv.2607.20096}\n}')">
+              <svg style="width: 14px; height: 14px;" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 5H6a2 2 0 00-2 2v12a2 2 0 002 2h10a2 2 0 002-2v-1M8 5a2 2 0 002 2h2a2 2 0 002-2M8 5a2 2 0 012-2h2a2 2 0 012 2m0 0h2a2 2 0 012 2v3m2 4H10m0 0l3-3m-3 3l3 3"></path></svg>
+              Copy BibTeX
+            </button>
+          </div>
         </div>
-        <div class="pub-links">
-          <a href="https://doi.org/10.48550/arXiv.2607.20096" target="_blank" rel="noopener noreferrer" class="pub-link">
-            <svg style="width: 14px; height: 14px;" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 6H6a2 2 0 00-2 2v10a2 2 0 002 2h10a2 2 0 002-2v-4M14 4h6m0 0v6m0-6L10 14"></path></svg>
-            arXiv Abstract
-          </a>
-          <button class="pub-link" onclick="copyCitation('@article{sharma2026powerlaw,\n  title={Power-Law Suppression of Superfluid Stiffness in High-Kinetic-Inductance NbN Films},\n  author={Sharma, M. and Borah, H. and Singh, S. and Goodge, B. H. and Lesne, E. and Nestler, S. and Singh, S. P. and Jin, H. and Lee, Y. and B{\\\"u}chner, B. and Vool, U.},\n  journal={arXiv preprint arXiv:2607.20096},\n  year={2026},\n  doi={10.48550/arXiv.2607.20096}\n}')">
-            <svg style="width: 14px; height: 14px;" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 5H6a2 2 0 00-2 2v12a2 2 0 002 2h10a2 2 0 002-2v-1M8 5a2 2 0 002 2h2a2 2 0 002-2M8 5a2 2 0 012-2h2a2 2 0 012 2m0 0h2a2 2 0 012 2v3m2 4H10m0 0l3-3m-3 3l3 3"></path></svg>
-            Copy BibTeX
-          </button>
+        <div class="pub-thumb-wrap" onclick="openPubLightbox(this)" data-fullsrc="assets/img/pubs/pub1_nbn_stiffness.png" data-caption="Fig. 2: Optical image of the λ/2 NbN CPW resonator with equivalent circuit (a) and power-law vs. Mattis–Bardeen frequency shift δf/f(T) (b).">
+          <img src="assets/img/pubs/pub1_powerlaw_thumb.png" alt="Power-law vs Mattis-Bardeen frequency shift in NbN films" class="pub-thumb-img" loading="lazy">
+          <span class="pub-thumb-zoom">Full Fig. 2</span>
         </div>
       </div>
 
       <!-- Pub 2: Probing a topological phase transition in infinite-layer nickelates -->
-      <div class="pub-card" data-category="preprint">
+      <div class="pub-card" data-category="in-prep" style="display: none;">
         <span class="pub-badge">In Preparation</span>
         <h3 class="pub-title">Probing a topological phase transition through transport measurements of superfluid stiffness in infinite-layer nickelates</h3>
         <p class="pub-authors"><strong>M. Sharma</strong> et al.</p>
@@ -157,123 +306,159 @@
       </div>
 
       <!-- Pub 3: BKT Superconductivity -->
-      <div class="pub-card" data-category="published">
-        <span class="pub-badge">Published Journal Article</span>
-        <h3 class="pub-title">Berezinskii–Kosterlitz–Thouless to BCS-like superconducting fluctuation crossover driven by weak magnetic fields in ultra-thin NbN films</h3>
-        <p class="pub-authors"><strong>M. Sharma</strong>, S. Caprara, A. Perali, S. P. Singh, S. Singh, M. Fretto, N. De Leo, N. Pinto</p>
-        <div class="pub-meta-row">
-          <span class="pub-journal-badge">Superconductivity 18, 100256 (2026)</span>
-          <span>arXiv: 2403.11685</span>
+      <div class="pub-card has-thumb" data-category="published">
+        <div class="pub-content">
+          <span class="pub-badge">Published Journal Article</span>
+          <h3 class="pub-title">Berezinskii–Kosterlitz–Thouless to BCS-like superconducting fluctuation crossover driven by weak magnetic fields in ultra-thin NbN films</h3>
+          <p class="pub-authors"><strong>M. Sharma</strong>, S. Caprara, A. Perali, S. P. Singh, S. Singh, M. Fretto, N. De Leo, N. Pinto</p>
+          <div class="pub-meta-row">
+            <span class="pub-journal-badge">Superconductivity 18, 100256 (2026)</span>
+            <span>arXiv: 2403.11685</span>
+          </div>
+          <div class="pub-links">
+            <a href="https://arxiv.org/abs/2403.11685" target="_blank" rel="noopener noreferrer" class="pub-link">
+              <svg style="width: 14px; height: 14px;" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 6H6a2 2 0 00-2 2v10a2 2 0 002 2h10a2 2 0 002-2v-4M14 4h6m0 0v6m0-6L10 14"></path></svg>
+              arXiv Page
+            </a>
+            <button class="pub-link" onclick="copyCitation('@article{sharma2026berezinskii,\n  title={Berezinskii--Kosterlitz--Thouless to BCS-like superconducting fluctuation crossover driven by weak magnetic fields in ultra-thin NbN films},\n  author={Sharma, M. and Caprara, S. and Perali, A. and Singh, S. P. and Singh, S. and Fretto, M. and De Leo, N. and Pinto, N.},\n  journal={Superconductivity},\n  volume={18},\n  pages={100256},\n  year={2026}\n}')">
+              <svg style="width: 14px; height: 14px;" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 5H6a2 2 0 00-2 2v12a2 2 0 002 2h10a2 2 0 002-2v-1M8 5a2 2 0 002 2h2a2 2 0 002-2M8 5a2 2 0 012-2h2a2 2 0 012 2m0 0h2a2 2 0 012 2v3m2 4H10m0 0l3-3m-3 3l3 3"></path></svg>
+              Copy BibTeX
+            </button>
+          </div>
         </div>
-        <div class="pub-links">
-          <a href="https://arxiv.org/abs/2403.11685" target="_blank" rel="noopener noreferrer" class="pub-link">
-            <svg style="width: 14px; height: 14px;" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 6H6a2 2 0 00-2 2v10a2 2 0 002 2h10a2 2 0 002-2v-4M14 4h6m0 0v6m0-6L10 14"></path></svg>
-            arXiv Page
-          </a>
-          <button class="pub-link" onclick="copyCitation('@article{sharma2026berezinskii,\n  title={Berezinskii--Kosterlitz--Thouless to BCS-like superconducting fluctuation crossover driven by weak magnetic fields in ultra-thin NbN films},\n  author={Sharma, M. and Caprara, S. and Perali, A. and Singh, S. P. and Singh, S. and Fretto, M. and De Leo, N. and Pinto, N.},\n  journal={Superconductivity},\n  volume={18},\n  pages={100256},\n  year={2026}\n}')">
-            <svg style="width: 14px; height: 14px;" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 5H6a2 2 0 00-2 2v12a2 2 0 002 2h10a2 2 0 002-2v-1M8 5a2 2 0 002 2h2a2 2 0 002-2M8 5a2 2 0 012-2h2a2 2 0 012 2m0 0h2a2 2 0 012 2v3m2 4H10m0 0l3-3m-3 3l3 3"></path></svg>
-            Copy BibTeX
-          </button>
+        <div class="pub-thumb-wrap" onclick="openPubLightbox(this)" data-caption="Fig. 6: Temperature dependence of superconducting stiffness J_s(T) showing the universal 2T/π BKT jump and magnetic-field smearing.">
+          <img src="assets/img/pubs/pub3_bkt_crossover.png" alt="Superfluid stiffness BKT jump under weak magnetic fields" class="pub-thumb-img" loading="lazy">
+          <span class="pub-thumb-zoom">Zoom</span>
         </div>
       </div>
 
       <!-- Pub 4: Superconducting Coils (J. Phys. Conf. Ser.) -->
-      <div class="pub-card" data-category="published">
-        <span class="pub-badge">Published Conference Paper</span>
-        <h3 class="pub-title">Design and manufacturing of superconducting coils for cryogenic (inertial) sensing and actuation</h3>
-        <p class="pub-authors">V. J. Ellenbroek, <strong>M. Sharma</strong>, S. P. Singh, M. Zeoli, A. Gatti, C. Collette, J. Harms, A. Perali, N. Pinto, F. Tavernier, U. Vool, J. V. van Heijningen</p>
-        <div class="pub-meta-row">
-          <span class="pub-journal-badge">J. Phys.: Conf. Ser. 3177, 012102 (2026)</span>
+      <div class="pub-card has-thumb" data-category="published">
+        <div class="pub-content">
+          <span class="pub-badge">Published Conference Paper</span>
+          <h3 class="pub-title">Design and manufacturing of superconducting coils for cryogenic (inertial) sensing and actuation</h3>
+          <p class="pub-authors">V. J. Ellenbroek, <strong>M. Sharma</strong>, S. P. Singh, M. Zeoli, A. Gatti, C. Collette, J. Harms, A. Perali, N. Pinto, F. Tavernier, U. Vool, J. V. van Heijningen</p>
+          <div class="pub-meta-row">
+            <span class="pub-journal-badge">J. Phys.: Conf. Ser. 3177, 012102 (2026)</span>
+          </div>
+          <div class="pub-links">
+            <button class="pub-link" onclick="copyCitation('@article{ellenbroek2026design,\n  title={Design and manufacturing of superconducting coils for cryogenic (inertial) sensing and actuation},\n  author={Ellenbroek, V. J. and Sharma, M. and Singh, S. P. and Zeoli, M. and Gatti, A. and Collette, C. and Harms, J. and Perali, A. and Pinto, N. and Tavernier, F. and Vool, U. and van Heijningen, J. V.},\n  journal={Journal of Physics: Conference Series},\n  volume={3177},\n  pages={012102},\n  year={2026}\n}')">
+              <svg style="width: 14px; height: 14px;" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 5H6a2 2 0 00-2 2v12a2 2 0 002 2h10a2 2 0 002-2v-1M8 5a2 2 0 002 2h2a2 2 0 002-2M8 5a2 2 0 012-2h2a2 2 0 012 2m0 0h2a2 2 0 012 2v3m2 4H10m0 0l3-3m-3 3l3 3"></path></svg>
+              Copy BibTeX
+            </button>
+          </div>
         </div>
-        <div class="pub-links">
-          <button class="pub-link" onclick="copyCitation('@article{ellenbroek2026design,\n  title={Design and manufacturing of superconducting coils for cryogenic (inertial) sensing and actuation},\n  author={Ellenbroek, V. J. and Sharma, M. and Singh, S. P. and Zeoli, M. and Gatti, A. and Collette, C. and Harms, J. and Perali, A. and Pinto, N. and Tavernier, F. and Vool, U. and van Heijningen, J. V.},\n  journal={Journal of Physics: Conference Series},\n  volume={3177},\n  pages={012102},\n  year={2026}\n}')">
-            <svg style="width: 14px; height: 14px;" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 5H6a2 2 0 00-2 2v12a2 2 0 002 2h10a2 2 0 002-2v-1M8 5a2 2 0 002 2h2a2 2 0 002-2M8 5a2 2 0 012-2h2a2 2 0 012 2m0 0h2a2 2 0 012 2v3m2 4H10m0 0l3-3m-3 3l3 3"></path></svg>
-            Copy BibTeX
-          </button>
+        <div class="pub-thumb-wrap dark-bg" onclick="openPubLightbox(this)" data-caption="Fig. 1(a): Optical micrograph of the superconducting NbN spiral coil fabricated at the MPI cleanroom facility.">
+          <img src="assets/img/pubs/pub4_sc_coils.png" alt="Fabricated superconducting NbN spiral coil" class="pub-thumb-img" loading="lazy">
+          <span class="pub-thumb-zoom">Zoom</span>
         </div>
       </div>
 
       <!-- Pub 5: Infrared ellipsometry study of K3 p-terphenyl -->
-      <div class="pub-card" data-category="published">
-        <span class="pub-badge">Published Journal Article</span>
-        <h3 class="pub-title">Infrared ellipsometry study of the charge dynamics in K<sub>3</sub> p-terphenyl</h3>
-        <p class="pub-authors">Q. He, P. Marsik, F. Le Mardelé, B. Xu, <strong>M. Sharma</strong>, N. Pinto, A. Perali, C. Di Nicola, C. Pettinari, D. Baeriswyl, C. Bernhard</p>
-        <div class="pub-meta-row">
-          <span class="pub-journal-badge">Physical Review B 107, 094520 (2023)</span>
-          <span class="pub-doi-text">doi: 10.1103/PhysRevB.107.094520</span>
+      <div class="pub-card has-thumb" data-category="published">
+        <div class="pub-content">
+          <span class="pub-badge">Published Journal Article</span>
+          <h3 class="pub-title">Infrared ellipsometry study of the charge dynamics in K<sub>3</sub> p-terphenyl</h3>
+          <p class="pub-authors">Q. He, P. Marsik, F. Le Mardelé, B. Xu, <strong>M. Sharma</strong>, N. Pinto, A. Perali, C. Di Nicola, C. Pettinari, D. Baeriswyl, C. Bernhard</p>
+          <div class="pub-meta-row">
+            <span class="pub-journal-badge">Physical Review B 107, 094520 (2023)</span>
+            <span class="pub-doi-text">doi: 10.1103/PhysRevB.107.094520</span>
+          </div>
+          <div class="pub-links">
+            <a href="https://doi.org/10.1103/PhysRevB.107.094520" target="_blank" rel="noopener noreferrer" class="pub-link">
+              <svg style="width: 14px; height: 14px;" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 6H6a2 2 0 00-2 2v10a2 2 0 002 2h10a2 2 0 002-2v-4M14 4h6m0 0v6m0-6L10 14"></path></svg>
+              Publisher Article (PRB)
+            </a>
+            <button class="pub-link" onclick="copyCitation('@article{he2023infrared,\n  title={Infrared ellipsometry study of the charge dynamics in K3 p-terphenyl},\n  author={He, Q. and Marsik, P. and Le Mardel{\\\'e}, F. and Xu, B. and Sharma, M. and Pinto, N. and Perali, A. and Di Nicola, C. and Pettinari, C. and Baeriswyl, D. and Bernhard, C.},\n  journal={Physical Review B},\n  volume={107},\n  number={9},\n  pages={094520},\n  year={2023},\n  publisher={APS},\n  doi={10.1103/PhysRevB.107.094520}\n}')">
+              <svg style="width: 14px; height: 14px;" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 5H6a2 2 0 00-2 2v12a2 2 0 002 2h10a2 2 0 002-2v-1M8 5a2 2 0 002 2h2a2 2 0 002-2M8 5a2 2 0 012-2h2a2 2 0 012 2m0 0h2a2 2 0 012 2v3m2 4H10m0 0l3-3m-3 3l3 3"></path></svg>
+              Copy BibTeX
+            </button>
+          </div>
         </div>
-        <div class="pub-links">
-          <a href="https://doi.org/10.1103/PhysRevB.107.094520" target="_blank" rel="noopener noreferrer" class="pub-link">
-            <svg style="width: 14px; height: 14px;" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 6H6a2 2 0 00-2 2v10a2 2 0 002 2h10a2 2 0 002-2v-4M14 4h6m0 0v6m0-6L10 14"></path></svg>
-            Publisher Article (PRB)
-          </a>
-          <button class="pub-link" onclick="copyCitation('@article{he2023infrared,\n  title={Infrared ellipsometry study of the charge dynamics in K3 p-terphenyl},\n  author={He, Q. and Marsik, P. and Le Mardel{\\\'e}, F. and Xu, B. and Sharma, M. and Pinto, N. and Perali, A. and Di Nicola, C. and Pettinari, C. and Baeriswyl, D. and Bernhard, C.},\n  journal={Physical Review B},\n  volume={107},\n  number={9},\n  pages={094520},\n  year={2023},\n  publisher={APS},\n  doi={10.1103/PhysRevB.107.094520}\n}')">
-            <svg style="width: 14px; height: 14px;" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 5H6a2 2 0 00-2 2v12a2 2 0 002 2h10a2 2 0 002-2v-1M8 5a2 2 0 002 2h2a2 2 0 002-2M8 5a2 2 0 012-2h2a2 2 0 012 2m0 0h2a2 2 0 012 2v3m2 4H10m0 0l3-3m-3 3l3 3"></path></svg>
-            Copy BibTeX
-          </button>
+        <div class="pub-thumb-wrap dark-bg" onclick="openPubLightbox(this)" data-caption="Fig. 1(b): Optical cell with a K₃ p-terphenyl sample mounted for inert-atmosphere infrared ellipsometry (red line shows incident/reflected beam path).">
+          <img src="assets/img/pubs/pub5_ellipsometry.png" alt="Infrared ellipsometry optical cell with K3 p-terphenyl sample" class="pub-thumb-img" loading="lazy">
+          <span class="pub-thumb-zoom">Zoom</span>
         </div>
       </div>
 
       <!-- Pub 6: The payload of the Lunar Gravitational-Wave Antenna -->
-      <div class="pub-card" data-category="published">
-        <span class="pub-badge">Published Journal Article</span>
-        <h3 class="pub-title">The payload of the Lunar Gravitational-Wave Antenna</h3>
-        <p class="pub-authors">J. V. van Heijningen, M. ter Brake, O. Gerberding, S. C. Subrahmanya, J. Harms, X. Bian, A. Gatti, M. Zeoli, A. Bertolini, C. Collette, A. Perali, N. Pinto, <strong>M. Sharma</strong>, F. Tavernier, J. Rezvani</p>
-        <div class="pub-meta-row">
-          <span class="pub-journal-badge">Journal of Applied Physics 133, 244501 (2023)</span>
-          <span class="pub-doi-text">doi: 10.1063/5.0136365</span>
+      <div class="pub-card has-thumb" data-category="published">
+        <div class="pub-content">
+          <span class="pub-badge">Published Journal Article</span>
+          <h3 class="pub-title">The payload of the Lunar Gravitational-Wave Antenna</h3>
+          <p class="pub-authors">J. V. van Heijningen, M. ter Brake, O. Gerberding, S. C. Subrahmanya, J. Harms, X. Bian, A. Gatti, M. Zeoli, A. Bertolini, C. Collette, A. Perali, N. Pinto, <strong>M. Sharma</strong>, F. Tavernier, J. Rezvani</p>
+          <div class="pub-meta-row">
+            <span class="pub-journal-badge">Journal of Applied Physics 133, 244501 (2023)</span>
+            <span class="pub-doi-text">doi: 10.1063/5.0144687</span>
+          </div>
+          <div class="pub-links">
+            <a href="https://pubs.aip.org/aip/jap/article-abstract/133/24/244501/2899601/The-payload-of-the-Lunar-Gravitational-wave?redirectedFrom=fulltext" target="_blank" rel="noopener noreferrer" class="pub-link">
+              <svg style="width: 14px; height: 14px;" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 6H6a2 2 0 00-2 2v10a2 2 0 002 2h10a2 2 0 002-2v-4M14 4h6m0 0v6m0-6L10 14"></path></svg>
+              Publisher Article (JAP)
+            </a>
+            <button class="pub-link" onclick="copyCitation('@article{vanheijningen2023payload,\n  title={The payload of the Lunar Gravitational-Wave Antenna},\n  author={van Heijningen, J. V. and ter Brake, M. and Gerberding, O. and Subrahmanya, S. C. and Harms, J. and Bian, X. and Gatti, A. and Zeoli, M. and Bertolini, A. and Collette, C. and Perali, A. and Pinto, N. and Sharma, M. and Tavernier, F. and Rezvani, J.},\n  journal={Journal of Applied Physics},\n  volume={133},\n  number={24},\n  pages={244501},\n  year={2023},\n  publisher={AIP Publishing},\n  doi={10.1063/5.0144687}\n}')">
+              <svg style="width: 14px; height: 14px;" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 5H6a2 2 0 00-2 2v12a2 2 0 002 2h10a2 2 0 002-2v-1M8 5a2 2 0 002 2h2a2 2 0 002-2M8 5a2 2 0 012-2h2a2 2 0 012 2m0 0h2a2 2 0 012 2v3m2 4H10m0 0l3-3m-3 3l3 3"></path></svg>
+              Copy BibTeX
+            </button>
+          </div>
         </div>
-        <div class="pub-links">
-          <a href="https://doi.org/10.1063/5.0136365" target="_blank" rel="noopener noreferrer" class="pub-link">
-            <svg style="width: 14px; height: 14px;" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 6H6a2 2 0 00-2 2v10a2 2 0 002 2h10a2 2 0 002-2v-4M14 4h6m0 0v6m0-6L10 14"></path></svg>
-            Publisher Article (JAP)
-          </a>
-          <button class="pub-link" onclick="copyCitation('@article{vanheijningen2023payload,\n  title={The payload of the Lunar Gravitational-Wave Antenna},\n  author={van Heijningen, J. V. and ter Brake, M. and Gerberding, O. and Subrahmanya, S. C. and Harms, J. and Bian, X. and Gatti, A. and Zeoli, M. and Bertolini, A. and Collette, C. and Perali, A. and Pinto, N. and Sharma, M. and Tavernier, F. and Rezvani, J.},\n  journal={Journal of Applied Physics},\n  volume={133},\n  number={24},\n  pages={244501},\n  year={2023},\n  publisher={AIP Publishing},\n  doi={10.1063/5.0136365}\n}')">
-            <svg style="width: 14px; height: 14px;" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 5H6a2 2 0 00-2 2v12a2 2 0 002 2h10a2 2 0 002-2v-1M8 5a2 2 0 002 2h2a2 2 0 002-2M8 5a2 2 0 012-2h2a2 2 0 012 2m0 0h2a2 2 0 012 2v3m2 4H10m0 0l3-3m-3 3l3 3"></path></svg>
-            Copy BibTeX
-          </button>
+        <div class="pub-thumb-wrap" onclick="openPubLightbox(this)" data-caption="Fig. 1: Lunar south pole mosaic with the proposed star-like LGWA lander and cryogenic seismic station array inside a permanently shadowed crater.">
+          <img src="assets/img/pubs/pub6_lgwa_moon.png" alt="Lunar south pole LGWA seismic station array" class="pub-thumb-img" loading="lazy">
+          <span class="pub-thumb-zoom">Zoom</span>
         </div>
       </div>
 
       <!-- Pub 7: Complex phase-fluctuation effects in NbN nanofilms -->
-      <div class="pub-card" data-category="published">
-        <span class="pub-badge">Published Journal Article</span>
-        <h3 class="pub-title">Complex phase-fluctuation effects correlated with granularity in superconducting NbN nanofilms</h3>
-        <p class="pub-authors"><strong>M. Sharma</strong>, M. Singh, R. K. Rakshit, S. P. Singh, M. Fretto, N. De Leo, A. Perali, N. Pinto</p>
-        <div class="pub-meta-row">
-          <span class="pub-journal-badge">Nanomaterials 12, 4109 (2022)</span>
-          <span class="pub-doi-text">doi: 10.3390/nano12234109</span>
+      <div class="pub-card has-thumb" data-category="published">
+        <div class="pub-content">
+          <span class="pub-badge">Published Journal Article</span>
+          <h3 class="pub-title">Complex phase-fluctuation effects correlated with granularity in superconducting NbN nanofilms</h3>
+          <p class="pub-authors"><strong>M. Sharma</strong>, M. Singh, R. K. Rakshit, S. P. Singh, M. Fretto, N. De Leo, A. Perali, N. Pinto</p>
+          <div class="pub-meta-row">
+            <span class="pub-journal-badge">Nanomaterials 12, 4109 (2022)</span>
+            <span class="pub-doi-text">doi: 10.3390/nano12234109</span>
+          </div>
+          <div class="pub-links">
+            <a href="https://doi.org/10.3390/nano12234109" target="_blank" rel="noopener noreferrer" class="pub-link">
+              <svg style="width: 14px; height: 14px;" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 6H6a2 2 0 00-2 2v10a2 2 0 002 2h10a2 2 0 002-2v-4M14 4h6m0 0v6m0-6L10 14"></path></svg>
+              Publisher Article (Open Access)
+            </a>
+            <button class="pub-link" onclick="copyCitation('@article{sharma2022complex,\n  title={Complex phase-fluctuation effects correlated with granularity in superconducting NbN nanofilms},\n  author={Sharma, M. and Singh, M. and Rakshit, R. K. and Singh, S. P. and Fretto, M. and De Leo, N. and Perali, A. and Pinto, N.},\n  journal={Nanomaterials},\n  volume={12},\n  number={23},\n  pages={4109},\n  year={2022},\n  publisher={MDPI},\n  doi={10.3390/nano12234109}\n}')">
+              <svg style="width: 14px; height: 14px;" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 5H6a2 2 0 00-2 2v12a2 2 0 002 2h10a2 2 0 002-2v-1M8 5a2 2 0 002 2h2a2 2 0 002-2M8 5a2 2 0 012-2h2a2 2 0 012 2m0 0h2a2 2 0 012 2v3m2 4H10m0 0l3-3m-3 3l3 3"></path></svg>
+              Copy BibTeX
+            </button>
+          </div>
         </div>
-        <div class="pub-links">
-          <a href="https://doi.org/10.3390/nano12234109" target="_blank" rel="noopener noreferrer" class="pub-link">
-            <svg style="width: 14px; height: 14px;" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 6H6a2 2 0 00-2 2v10a2 2 0 002 2h10a2 2 0 002-2v-4M14 4h6m0 0v6m0-6L10 14"></path></svg>
-            Publisher Article (Open Access)
-          </a>
-          <button class="pub-link" onclick="copyCitation('@article{sharma2022complex,\n  title={Complex phase-fluctuation effects correlated with granularity in superconducting NbN nanofilms},\n  author={Sharma, M. and Singh, M. and Rakshit, R. K. and Singh, S. P. and Fretto, M. and De Leo, N. and Perali, A. and Pinto, N.},\n  journal={Nanomaterials},\n  volume={12},\n  number={23},\n  pages={4109},\n  year={2022},\n  publisher={MDPI},\n  doi={10.3390/nano12234109}\n}')">
-            <svg style="width: 14px; height: 14px;" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 5H6a2 2 0 00-2 2v12a2 2 0 002 2h10a2 2 0 002-2v-1M8 5a2 2 0 002 2h2a2 2 0 002-2M8 5a2 2 0 012-2h2a2 2 0 012 2m0 0h2a2 2 0 012 2v3m2 4H10m0 0l3-3m-3 3l3 3"></path></svg>
-            Copy BibTeX
-          </button>
+        <div class="pub-thumb-wrap" onclick="openPubLightbox(this)" data-caption="Fig. 1: Superconducting resistivity transitions of NbN nanofilms (5–15 nm) with SEM inset of the wire-bonded Hall-bar device.">
+          <img src="assets/img/pubs/pub7_nbn_granularity.png" alt="NbN nanofilm resistivity transition and SEM Hall-bar device" class="pub-thumb-img" loading="lazy">
+          <span class="pub-thumb-zoom">Zoom</span>
         </div>
       </div>
 
       <!-- Pub 8: Drop impact on thin powder layers -->
-      <div class="pub-card" data-category="published">
-        <span class="pub-badge">Published Journal Article</span>
-        <h3 class="pub-title">Drop impact on thin powder layers: pattern formation by air entrapment</h3>
-        <p class="pub-authors"><strong>M. Sharma</strong>, M. Gopu, J. E. George, S. Gupta, D. Mampallil</p>
-        <div class="pub-meta-row">
-          <span class="pub-journal-badge">Soft Matter 16, 1342–1348 (2020)</span>
-          <span class="pub-doi-text">doi: 10.1039/C9SM02111J</span>
+      <div class="pub-card has-thumb" data-category="published">
+        <div class="pub-content">
+          <span class="pub-badge">Published Journal Article</span>
+          <h3 class="pub-title">Drop impact on thin powder layers: pattern formation by air entrapment</h3>
+          <p class="pub-authors"><strong>M. Sharma</strong>, M. Gopu, J. E. George, S. Gupta, D. Mampallil</p>
+          <div class="pub-meta-row">
+            <span class="pub-journal-badge">Soft Matter 16, 1342–1348 (2020)</span>
+            <span class="pub-doi-text">doi: 10.1039/C9SM01887E</span>
+          </div>
+          <div class="pub-links">
+            <a href="https://pubs.rsc.org/sm/article-abstract/16/5/1342/665721/Drop-impact-on-thin-powder-layers-pattern?redirectedFrom=fulltext" target="_blank" rel="noopener noreferrer" class="pub-link">
+              <svg style="width: 14px; height: 14px;" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 6H6a2 2 0 00-2 2v10a2 2 0 002 2h10a2 2 0 002-2v-4M14 4h6m0 0v6m0-6L10 14"></path></svg>
+              Publisher Article (RSC)
+            </a>
+            <button class="pub-link" onclick="copyCitation('@article{sharma2020drop,\n  title={Drop impact on thin powder layers: pattern formation by air entrapment},\n  author={Sharma, M. and Gopu, M. and George, J. E. and Gupta, S. and Mampallil, D.},\n  journal={Soft Matter},\n  volume={16},\n  number={5},\n  pages={1342--1348},\n  year={2020},\n  publisher={Royal Society of Chemistry},\n  doi={10.1039/C9SM01887E}\n}')">
+              <svg style="width: 14px; height: 14px;" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 5H6a2 2 0 00-2 2v12a2 2 0 002 2h10a2 2 0 002-2v-1M8 5a2 2 0 002 2h2a2 2 0 002-2M8 5a2 2 0 012-2h2a2 2 0 012 2m0 0h2a2 2 0 012 2v3m2 4H10m0 0l3-3m-3 3l3 3"></path></svg>
+              Copy BibTeX
+            </button>
+          </div>
         </div>
-        <div class="pub-links">
-          <a href="https://doi.org/10.1039/C9SM02111J" target="_blank" rel="noopener noreferrer" class="pub-link">
-            <svg style="width: 14px; height: 14px;" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 6H6a2 2 0 00-2 2v10a2 2 0 002 2h10a2 2 0 002-2v-4M14 4h6m0 0v6m0-6L10 14"></path></svg>
-            Publisher Article (RSC)
-          </a>
-          <button class="pub-link" onclick="copyCitation('@article{sharma2020drop,\n  title={Drop impact on thin powder layers: pattern formation by air entrapment},\n  author={Sharma, M. and Gopu, M. and George, J. E. and Gupta, S. and Mampallil, D.},\n  journal={Soft Matter},\n  volume={16},\n  number={5},\n  pages={1342--1348},\n  year={2020},\n  publisher={Royal Society of Chemistry},\n  doi={10.1039/C9SM02111J}\n}')">
-            <svg style="width: 14px; height: 14px;" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 5H6a2 2 0 00-2 2v12a2 2 0 002 2h10a2 2 0 002-2v-1M8 5a2 2 0 002 2h2a2 2 0 002-2M8 5a2 2 0 012-2h2a2 2 0 012 2m0 0h2a2 2 0 012 2v3m2 4H10m0 0l3-3m-3 3l3 3"></path></svg>
-            Copy BibTeX
-          </button>
+        <div class="pub-thumb-wrap" onclick="openPubLightbox(this)" data-caption="Graphical abstract: Droplet impact on a thin powder layer producing ring and eye-like particle patterns via air entrapment.">
+          <img src="assets/img/pubs/pub8_drop_impact.png" alt="Drop impact on thin powder layers graphical abstract" class="pub-thumb-img" loading="lazy">
+          <span class="pub-thumb-zoom">Zoom</span>
         </div>
       </div>
 
@@ -308,7 +493,34 @@
     </div>
   </footer>
 
+  <!-- Figure Lightbox -->
+  <div class="pub-lightbox" id="pub-lightbox" onclick="if(event.target === this) closePubLightbox()">
+    <div class="pub-lightbox-inner">
+      <button class="pub-lightbox-close" onclick="closePubLightbox()" aria-label="Close figure preview">&times;</button>
+      <img src="" alt="" class="pub-lightbox-img" id="pub-lightbox-img">
+      <p class="pub-lightbox-caption" id="pub-lightbox-caption"></p>
+    </div>
+  </div>
+
   <!-- JS -->
-  <script src="assets/js/main.js?v=2.2"></script>
+  <script src="assets/js/main.js?v=2.3"></script>
+  <script>
+    function openPubLightbox(el) {
+      const img = el.querySelector('img');
+      if (!img) return;
+      document.getElementById('pub-lightbox-img').src = el.getAttribute('data-fullsrc') || img.src;
+      document.getElementById('pub-lightbox-img').alt = img.alt;
+      document.getElementById('pub-lightbox-caption').textContent = el.getAttribute('data-caption') || '';
+      document.getElementById('pub-lightbox').classList.add('open');
+      document.body.style.overflow = 'hidden';
+    }
+    function closePubLightbox() {
+      document.getElementById('pub-lightbox').classList.remove('open');
+      document.body.style.overflow = '';
+    }
+    document.addEventListener('keydown', (e) => {
+      if (e.key === 'Escape') closePubLightbox();
+    });
+  </script>
 </body>
 </html>

@@ -7,7 +7,7 @@
   <title>Contact | Meenakshi Sharma</title>
   
   <!-- CSS -->
-  <link rel="stylesheet" href="assets/css/style.css?v=2.2">
+  <link rel="stylesheet" href="assets/css/style.css?v=2.4">
   <style>
     /* Contact page specific hero styles */
     .contact-hero {
@@ -27,6 +27,22 @@
     .contact-container-block {
       padding: 3.5rem 0 6rem 0;
     }
+    .contact-simple-card {
+      background-color: var(--bg-secondary);
+      border: 1px solid var(--border-color);
+      border-radius: 16px;
+      padding: 2.5rem;
+      max-width: 720px;
+      box-shadow: 0 4px 20px var(--shadow-color);
+    }
+    .contact-simple-card .contact-item + .contact-item {
+      margin-top: 1.5rem;
+    }
+    @media (max-width: 768px) {
+      .contact-simple-card {
+        padding: 1.75rem;
+      }
+    }
   </style>
 </head>
 <body>
@@ -34,10 +50,6 @@
   <!-- Header / Navigation -->
   <header>
     <div class="nav-container">
-      <a href="index.html#home" class="logo">
-        Meenakshi<span>Sharma</span>
-      </a>
-      
       <button class="mobile-menu-toggle" id="mobile-toggle" aria-label="Toggle Menu">
         <svg fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
           <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16m-7 6h7"></path>
@@ -45,7 +57,7 @@
       </button>
 
       <nav class="nav-links" id="nav-links">
-        <a href="index.html">Home</a>
+        <a href="index.html">About</a>
         <a href="assets/pdf/Meenakshi_Sharma_CV.pdf" target="_blank" rel="noopener noreferrer">CV</a>
         <a href="publications.html">Publications</a>
         <a href="contact.html" class="active">Contact</a>
@@ -85,62 +97,39 @@
   <!-- Contact Section Block -->
   <div class="contact-container-block">
     <div class="container">
-      <div class="contact-grid">
-        <div>
-          <h2>Contact Info</h2>
-          <p style="color: var(--text-secondary); margin-bottom: 2rem; font-size: 1.05rem;">
-            Whether you are seeking scientific collaborations, research discussions, or seminar invitations, feel free to reach out via email or connect through academic networks.
-          </p>
-          
-          <div class="contact-info-block">
-            <!-- Email -->
-            <div class="contact-item">
-              <div class="contact-icon">
-                <svg style="width: 22px; height: 22px;" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
-                  <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 8l7.89 5.26a2 2 0 002.22 0L21 8M5 19h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z"></path>
-                </svg>
-              </div>
-              <div>
-                <h3>Email</h3>
-                <p><a href="mailto:meenakshi.sharma@cpfs.mpg.de">meenakshi.sharma@cpfs.mpg.de</a></p>
-              </div>
+      <div class="contact-simple-card">
+        <h2 style="margin-bottom: 0.75rem;">Contact Info</h2>
+        <p style="color: var(--text-secondary); margin-bottom: 2rem; font-size: 1.05rem;">
+          Whether you are seeking scientific collaborations, research discussions, or seminar invitations, feel free to reach out directly via email.
+        </p>
+        
+        <div class="contact-info-block">
+          <!-- Email -->
+          <div class="contact-item">
+            <div class="contact-icon">
+              <svg style="width: 22px; height: 22px;" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 8l7.89 5.26a2 2 0 002.22 0L21 8M5 19h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z"></path>
+              </svg>
             </div>
-            
-            <!-- Affiliation -->
-            <div class="contact-item" style="margin-top: 1.2rem;">
-              <div class="contact-icon">
-                <svg style="width: 22px; height: 22px;" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
-                  <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 21V5a2 2 0 00-2-2H7a2 2 0 00-2 2v16m14 0h2m-2 0h-5m-9 0H3m2 0h5M9 7h1m-1 4h1m4-4h1m-1 4h1m-5 10v-5a1 1 0 011-1h2a1 1 0 011 1v5m-4 0h4"></path>
-                </svg>
-              </div>
-              <div>
-                <h3>Affiliation</h3>
-                <p>Max Planck Institute for Chemical Physics of Solids (MPI-CPfS)</p>
-              </div>
+            <div>
+              <h3>Email</h3>
+              <p><a href="mailto:meenakshi.sharma@cpfs.mpg.de">meenakshi.sharma@cpfs.mpg.de</a></p>
+            </div>
+          </div>
+          
+          <!-- Affiliation -->
+          <div class="contact-item">
+            <div class="contact-icon">
+              <svg style="width: 22px; height: 22px;" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 21V5a2 2 0 00-2-2H7a2 2 0 00-2 2v16m14 0h2m-2 0h-5m-9 0H3m2 0h5M9 7h1m-1 4h1m4-4h1m-1 4h1m-5 10v-5a1 1 0 011-1h2a1 1 0 011 1v5m-4 0h4"></path>
+              </svg>
+            </div>
+            <div>
+              <h3>Affiliation</h3>
+              <p>Max Planck Institute for Chemical Physics of Solids (MPI-CPfS)</p>
             </div>
           </div>
         </div>
-
-        <!-- Contact Form -->
-        <form class="contact-form" action="#" method="POST" onsubmit="event.preventDefault(); alert('Thank you for your message! This is a static site demo.');">
-          <div class="form-group-custom">
-            <label for="name">Your Name</label>
-            <input type="text" id="name" name="name" required placeholder="Dr. Jane Doe">
-          </div>
-          <div class="form-group-custom">
-            <label for="email">Your Email</label>
-            <input type="email" id="email" name="email" required placeholder="jane.doe@example.com">
-          </div>
-          <div class="form-group-custom">
-            <label for="subject">Subject</label>
-            <input type="text" id="subject" name="subject" required placeholder="Collaboration / Job Opportunity">
-          </div>
-          <div class="form-group-custom">
-            <label for="message">Message</label>
-            <textarea id="message" name="message" rows="5" required placeholder="Write your message here..."></textarea>
-          </div>
-          <button type="submit" class="btn btn-primary" style="width: 100%; justify-content: center; border-radius: 8px;">Send Message</button>
-        </form>
       </div>
     </div>
   </div>

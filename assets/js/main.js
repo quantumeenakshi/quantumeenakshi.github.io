@@ -120,16 +120,19 @@ document.addEventListener('DOMContentLoaded', () => {
 
   const filterPublications = () => {
     const query = searchInput ? searchInput.value.toLowerCase().trim() : '';
-    const activeFilter = document.querySelector('.filter-tab.active')?.getAttribute('data-filter') || 'all';
+    const activeFilter = document.querySelector('.filter-tab.active')?.getAttribute('data-filter') || 'default';
 
     pubCards.forEach(card => {
       const title = card.querySelector('.pub-title')?.textContent.toLowerCase() || '';
       const authors = card.querySelector('.pub-authors')?.textContent.toLowerCase() || '';
-      const journal = card.querySelector('.pub-journal')?.textContent.toLowerCase() || '';
+      const journal = (card.querySelector('.pub-journal-badge') || card.querySelector('.pub-journal'))?.textContent.toLowerCase() || '';
       const category = card.getAttribute('data-category');
 
       const matchesSearch = title.includes(query) || authors.includes(query) || journal.includes(query);
-      const matchesFilter = activeFilter === 'all' || category === activeFilter;
+      const matchesFilter =
+        activeFilter === 'all' ||
+        (activeFilter === 'default' && (category === 'published' || category === 'submitted')) ||
+        category === activeFilter;
 
       if (matchesSearch && matchesFilter) {
         card.style.display = 'flex';
@@ -138,6 +141,10 @@ document.addEventListener('DOMContentLoaded', () => {
       }
     });
   };
+
+  if (pubCards.length > 0) {
+    filterPublications();
+  }
 
   if (searchInput) {
     searchInput.addEventListener('input', filterPublications);
